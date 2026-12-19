@@ -1,5 +1,4 @@
 #pragma once
 
-namespace pl {
-    bool print_();
-}
+#include "core/window.hpp"
+#include "core/event.hpp"
