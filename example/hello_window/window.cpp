@@ -10,9 +10,11 @@ int main() {
         window.poll_events();
 
         while (window.poll_event(event)) {
-            std::cout << "event";
-            if (const auto e = event.get_if<plum::Event::WindowResizedEvent>()) {
-                std::cout << e->width << "x" << e->height << std::endl;
+            if (const auto e = event.get_if<plum::Event::KeyReleasedEvent>()) {
+                if (e->key == plum::Key::Escape)
+                    window.close();
+                if (e->key == plum::Key::M)
+                    window.restore();
             }
         }
     }

@@ -2,6 +2,8 @@
 #include <cstdint>
 #include <variant>
 
+#include "plumgfx/input/input_types.hpp"
+
 namespace plum {
     class Event {
     public:
@@ -13,12 +15,17 @@ namespace plum {
         };
 
         struct KeyPressedEvent {
-            int key;
+            Key key;
+            ModifierKey mods;
             bool repeat;
         };
 
         struct KeyReleasedEvent {
-            int key;
+            Key key;
+        };
+
+        struct TextInputEvent {
+            uint32_t codepoint;
         };
 
         struct MouseMovedEvent {
@@ -27,11 +34,12 @@ namespace plum {
         };
 
         struct MouseButtonPressedEvent {
-            int button;
+            MouseButton button;
+            ModifierKey mods;
         };
 
         struct MouseButtonReleasedEvent {
-            int button;
+            MouseButton button;
         };
 
         struct MouseScrolledEvent {
@@ -52,7 +60,8 @@ namespace plum {
             MouseButtonPressedEvent,
             MouseButtonReleasedEvent,
             MouseScrolledEvent,
-            WindowFocus
+            WindowFocus,
+            TextInputEvent
         >;
 
         Event() = default;
