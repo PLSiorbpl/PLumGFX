@@ -6,8 +6,23 @@
 namespace plum {
     Window::Window(const WindowDesc& desc) : impl_(detail::create_window_impl(desc)) {}
 
-    void Window::poll_events() const { if (impl_) impl_->poll_events(); }
-    bool Window::poll_event(Event &event) const { return impl_->poll_event(event); }
+    void Window::poll_events() {
+        if (!impl_) return;
+        impl_->poll_events();
+
+        input_.reset();
+        Event event;
+        while (impl_->poll_event(event)) {
+            input_.process_event(event);
+            events.push(std::move(event));
+        }
+    }
+    bool Window::poll_event(Event &event) {
+        if (events.empty()) return false;
+        event = std::move(events.front());
+        events.pop();
+        return true;
+    }
     void Window::close() const { if (impl_) impl_->close(); }
 
     void Window::set_title(const std::string &title) const { if (impl_) impl_->set_title(title); }
@@ -37,4 +52,7 @@ namespace plum {
     void Window::set_decorated(const bool decorated) const { if (impl_) impl_->set_decorated(decorated); }
     void Window::set_cursor_visible(const bool visible) const {if (impl_) impl_->set_cursor_visible(visible); }
     void Window::set_cursor_locked(const bool locked) const {if (impl_) impl_->set_cursor_locked(locked); }
+
+    Input &Window::input() { return input_; }
+    const Input &Window::input() const { return input_; }
 }

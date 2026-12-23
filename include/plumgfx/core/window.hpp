@@ -5,6 +5,7 @@
 
 #include "plumgfx/platform/window_impl.hpp"
 #include "event.hpp"
+#include "plumgfx/input/input.hpp"
 
 namespace plum {
     struct WindowDesc {
@@ -22,8 +23,8 @@ namespace plum {
         Window(Window&&) noexcept = default;
         Window& operator=(Window&&) noexcept = default;
 
-        void poll_events() const;
-        bool poll_event(Event &event) const;
+        void poll_events();
+        bool poll_event(Event &event);
         void close() const;
 
         void set_title(const std::string& title) const;
@@ -38,6 +39,8 @@ namespace plum {
         void set_cursor_visible(bool visible) const;
         void set_cursor_locked(bool locked) const;
 
+        [[nodiscard]] Input& input();
+        [[nodiscard]] const Input& input() const;
         [[nodiscard]] bool is_open() const;
         [[nodiscard]] uint32_t width() const;
         [[nodiscard]] uint32_t height() const;
@@ -49,6 +52,9 @@ namespace plum {
         [[nodiscard]] bool is_minimized() const;
         [[nodiscard]] bool is_maximized() const;
     private:
+        Input input_;
         std::unique_ptr<detail::WindowImpl> impl_;
+
+        std::queue<Event> events;
     };
 }

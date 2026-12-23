@@ -129,7 +129,7 @@ namespace plum {
         RightAlt,
         RightSuper,
         Menu,
-        LAST = Menu
+        Count
     };
 
     enum class MouseButton {
@@ -145,7 +145,7 @@ namespace plum {
         Left = Button_1,
         Right = Button_2,
         Middle = Button_3,
-        Last = Button_8
+        Count
     };
 
     enum class ModifierKey : uint8_t {

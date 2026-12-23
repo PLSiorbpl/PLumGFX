@@ -1,11 +1,13 @@
 #pragma once
-#include "plumgfx/core/event.hpp"
-
+#include <queue>
 #include <string>
+
+#include "plumgfx/core/event.hpp"
 
 namespace plum::detail {
     class WindowImpl {
     public:
+        std::queue<Event> events;
         virtual ~WindowImpl() = default;
 
         virtual void poll_events() = 0;

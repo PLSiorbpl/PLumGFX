@@ -8,6 +8,7 @@ set_property(CACHE PLUM_PLATFORM PROPERTY STRINGS DESKTOP PLUM_OS)
 add_library(PLumGFX STATIC
         src/core/window.cpp
         src/platform/window_factory.cpp
+        src/input/input.cpp
 )
 
 target_compile_features(PLumGFX PUBLIC cxx_std_20)
@@ -15,6 +16,10 @@ target_compile_features(PLumGFX PUBLIC cxx_std_20)
 target_include_directories(PLumGFX PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
+
+# GLM
+add_subdirectory(external/glm)
+target_link_libraries(PLumGFX PUBLIC glm::glm)
 
 if(PLUM_PLATFORM STREQUAL "DESKTOP")
     set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)

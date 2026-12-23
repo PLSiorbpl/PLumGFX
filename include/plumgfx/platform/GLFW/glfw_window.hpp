@@ -17,7 +17,6 @@ namespace plum::detail {
     class GLFWWindow : public WindowImpl {
     private:
         GLFWwindow* handle = nullptr;
-        std::queue<Event> events;
 
         static void window_size_callback(GLFWwindow* window, int width, int height);
         static void window_close_callback(GLFWwindow* window);
