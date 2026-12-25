@@ -7,6 +7,7 @@ set_property(CACHE PLUM_PLATFORM PROPERTY STRINGS DESKTOP PLUM_OS)
 
 add_library(PLumGFX STATIC
         src/core/window.cpp
+        src/core/time.cpp
         src/platform/window_factory.cpp
         src/input/input.cpp
 )
@@ -41,4 +42,20 @@ else()
     message(FATAL_ERROR "Unsupported PLumGFX platform: ${PLUM_PLATFORM}")
 endif()
 
+if(WIN32)
+    target_sources(PLumGFX PRIVATE
+            src/platform/time/windows_timer.cpp
+    )
+elseif(UNIX AND NOT APPLE)
+    target_sources(PLumGFX PRIVATE
+            src/platform/time/linux_timer.cpp
+    )
+else()
+    message(FATAL_ERROR "Unsupported platform")
+endif()
+
 add_library(PLumGFX::PLumGFX ALIAS PLumGFX)
+
+
+# Examples
+add_subdirectory(example/hello_window)
