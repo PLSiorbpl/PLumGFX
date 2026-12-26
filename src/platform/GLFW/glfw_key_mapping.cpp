@@ -2,6 +2,8 @@
 
 namespace plum::detail {
     // Totally useless but whatever
+    // Writen by hand too
+    // 1 to 1 with glfw so switch is useless
     Key GLFWWindow::convert_key(const int glfw_key) {
         switch (glfw_key) {
             case GLFW_KEY_SPACE: return Key::Space;

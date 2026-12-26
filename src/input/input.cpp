@@ -28,23 +28,10 @@ namespace plum {
         }
     }
 
-    void Input::reset() {
-        mouse_scroll_ = {0, 0};
-    }
+    void Input::reset() { mouse_scroll_ = {0, 0}; }
 
-    bool Input::is_key_pressed(Key key) const {
-        return keys_[static_cast<size_t>(key)];
-    }
-
-    bool Input::is_mouse_button_pressed(MouseButton button) const {
-        return buttons_[static_cast<size_t>(button)];
-    }
-
-    glm::vec2 Input::mouse_position() const {
-        return mouse_pos_;
-    }
-
-    glm::vec2 Input::mouse_scroll() const {
-        return mouse_scroll_;
-    }
+    bool Input::is_key_pressed(Key key) const { return keys_[static_cast<size_t>(key)]; }
+    bool Input::is_mouse_button_pressed(MouseButton button) const { return buttons_[static_cast<size_t>(button)]; }
+    glm::vec2 Input::mouse_position() const { return mouse_pos_; }
+    glm::vec2 Input::mouse_scroll() const { return mouse_scroll_; }
 }

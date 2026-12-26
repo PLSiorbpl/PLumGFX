@@ -1,6 +1,7 @@
 #include "plumgfx/platform/GLFW/glfw_window.hpp"
 
 namespace plum::detail {
+    // =====================================
     // Window Callbacks
     void GLFWWindow::window_size_callback(GLFWwindow* window, int width, int height) {
         auto* impl = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
@@ -27,6 +28,7 @@ namespace plum::detail {
             ));
     }
 
+    // =====================================
     // Keyboard Callbacks
     void GLFWWindow::key_callback(GLFWwindow *window, int key, int scancode, int action, int mods) {
         auto* impl = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));
@@ -57,6 +59,7 @@ namespace plum::detail {
         impl->push_event(Event(Event::TextInputEvent {.codepoint = codepoint}));
     }
 
+    // =====================================
     // Mouse Callbacks
     void GLFWWindow::mouse_pos_callback(GLFWwindow *window, double xpos, double ypos) {
         auto* impl = static_cast<GLFWWindow*>(glfwGetWindowUserPointer(window));

@@ -5,8 +5,13 @@
 #include "plumgfx/input/input_types.hpp"
 
 namespace plum {
+    // I kinda dont like this but it works
     class Event {
     public:
+        // TODO --------------
+        // move all the structs to other file
+        // so its a bit more readable
+
         struct WindowClosedEvent {};
 
         struct WindowResizedEvent {
@@ -51,6 +56,7 @@ namespace plum {
             int focused;
         };
 
+        // Closest to what I wanted
         using EventData = std::variant<
             WindowClosedEvent,
             WindowResizedEvent,

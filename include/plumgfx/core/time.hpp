@@ -3,12 +3,18 @@
 #include "plumgfx/platform/time/timer.hpp"
 
 namespace plum {
+    // TODO --------------
+    // Consider expanding this class with
+    // Sleep() capability   (not accurate but efficient)
+    // ???_Sleep()          (accurate slightly less efficient)
+    // since we have direct access to detail::Timer here
     class Time {
     public:
         void start();
         void reset();
         void update(); // Use once per frame/whatever (used for FPS/dt)
         void limit_fps();
+
 
         [[nodiscard]] double elapsed_time() const; // In seconds
         [[nodiscard]] double elapsed_milliseconds() const; // In miliseconds

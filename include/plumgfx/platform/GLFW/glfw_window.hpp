@@ -18,6 +18,8 @@ namespace plum::detail {
     private:
         GLFWwindow* handle = nullptr;
 
+        // TODO --------------
+        // Consider allowing user for his own callbacks but not directly to glfw
         static void window_size_callback(GLFWwindow* window, int width, int height);
         static void window_close_callback(GLFWwindow* window);
         static void window_focus_callback(GLFWwindow* window, int focused);

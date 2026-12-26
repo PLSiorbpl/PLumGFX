@@ -23,6 +23,7 @@ namespace plum {
         frame_time_ = now - last_frame_time_;
         last_frame_time_ = now;
 
+        // This caused me brain damage so I made everything in seconds
         delta_time_ = frame_time_;
         if (max_delta_time_ >= 0.0 && delta_time_.count() > max_delta_time_)
             delta_time_ = Duration(max_delta_time_);
@@ -76,12 +77,14 @@ namespace plum {
     }
 
     void Time::limit_fps() {
+        // So all values <= 0 dont limit framerate
         if (target_fps_ <= Duration::zero())
             return;
 
         constexpr auto sleep_margin = std::chrono::microseconds(500);
-        constexpr auto spin_margin = std::chrono::microseconds(5);
+        constexpr auto spin_margin = std::chrono::microseconds(5); // This makes more harm than good
 
+        // I hate this stupid but brilliant library called chrono
         const auto deadline = Clock::time_point(std::chrono::duration_cast<Clock::duration>((frame_start_ + target_fps_).time_since_epoch()));
         const auto now = Clock::now();
 
@@ -94,6 +97,7 @@ namespace plum {
         if (now < sleep_deadline)
             timer_.sleep_until(sleep_deadline);
 
+        // Shouldnt make cpu go brrrrrr but we will see
         if (Clock::now() < spin_deadline)
             timer_.spin_until(spin_deadline);
     }

@@ -21,6 +21,6 @@ namespace plum {
         std::array<bool, static_cast<int>(MouseButton::Count)> buttons_ = {false};
         glm::vec2 mouse_pos_ = {};
         glm::vec2 mouse_scroll_ = {};
-        friend class Window;
+        friend class Window; // Thank god this exists
     };
 }

@@ -72,7 +72,7 @@ namespace plum::detail {
         LARGE_INTEGER current;
 
         while (true) {
-            _mm_pause();
+            _mm_pause(); // so cpu doesnt go brrrrrrr
             QueryPerformanceCounter(&current);
             if (current.QuadPart >= target) break;
         }

@@ -4,6 +4,9 @@ namespace plum {
 #define PLUM_TRUE 1
 #define PLUM_FALSE 0
 
+    // I wrote this myself really
+    // Letter by letter
+    // Also this is basicly 1 to 1 with glfw
     enum class Key {
         Unknown = -1,
         // Printable
@@ -157,6 +160,9 @@ namespace plum {
         CapsLock = 0x0010,
         NumLock = 0x0020
     };
+
+    // =========================
+    // Time savers \/
 
     constexpr ModifierKey operator|(ModifierKey a, ModifierKey b) {
         return static_cast<ModifierKey>(static_cast<uint8_t>(a) | static_cast<uint8_t>(b));

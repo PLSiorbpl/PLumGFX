@@ -14,15 +14,19 @@ namespace plum {
         Event event;
         while (impl_->poll_event(event)) {
             input_.process_event(event);
+            // This can soo easily eat your ram if you dont call poll_event()
             events.push(std::move(event));
         }
     }
+
     bool Window::poll_event(Event &event) {
         if (events.empty()) return false;
         event = std::move(events.front());
         events.pop();
         return true;
     }
+    // ======================================
+    // Everything below is just bad implementation I dont like this
     void Window::close() const { if (impl_) impl_->close(); }
 
     void Window::set_title(const std::string &title) const { if (impl_) impl_->set_title(title); }

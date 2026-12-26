@@ -2,7 +2,7 @@
 #include <iostream>
 
 int main() {
-    plum::Window window({"Hello Window", 1280, 720});
+    plum::Window window({.title = "Hello Window", .width = 1280, .height = 720});
 
     plum::Event event;
 
@@ -11,6 +11,7 @@ int main() {
     time.set_target_fps(60);
 
     while (window.is_open()) {
+        time.update();
         window.poll_events();
 
         while (window.poll_event(event)) { // Very needed    really
@@ -29,7 +30,6 @@ int main() {
         std::cout << "FPS: " << time.fps() << " avg: " << time.average_fps() << "\n";
 
         time.limit_fps();
-        time.update();
     }
 
     std::cout << window.width() << "x" << window.height() << '\n';

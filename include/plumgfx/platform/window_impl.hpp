@@ -5,6 +5,8 @@
 #include "plumgfx/core/event.hpp"
 
 namespace plum::detail {
+    // window.close() -> impl.close() -> glfwShouldClose fr
+    // Not fan of writing same code 3 times
     class WindowImpl {
     public:
         std::queue<Event> events;

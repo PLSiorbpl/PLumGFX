@@ -1,5 +1,6 @@
 #include "plumgfx/platform/GLFW/glfw_window.hpp"
 
+#include <iostream>
 #include <GLFW/glfw3.h>
 #include <queue>
 
@@ -8,6 +9,10 @@ namespace plum::detail {
 
     void acquire_glfw() {
         if (glfw_users == 0) {
+            // Not per window
+            glfwSetErrorCallback([](const int error, const char* description) {
+                std::cerr << "GLFW error: " << error << " description: " << description << "\n";
+            });
             if (!glfwInit()) {
                 throw std::runtime_error("PLumGFX: Failed to initialize GLFW");
             }
@@ -21,6 +26,7 @@ namespace plum::detail {
         }
     }
 
+    // Idk why but it doesnt work on WSL2
     GLFWWindow::GLFWWindow(const WindowDesc& desc) {
         acquire_glfw();
 
@@ -33,15 +39,18 @@ namespace plum::detail {
 
         glfwSetWindowUserPointer(handle, this);
 
+        // ================
         // Window
         glfwSetWindowSizeCallback(handle, window_size_callback);
         glfwSetWindowCloseCallback(handle, window_close_callback);
         glfwSetWindowFocusCallback(handle, window_focus_callback);
 
+        // ================
         // Keyboard
         glfwSetKeyCallback(handle, key_callback);
         glfwSetCharCallback(handle, char_callback);
 
+        // ================
         // Mouse
         glfwSetCursorPosCallback(handle, mouse_pos_callback);
         glfwSetMouseButtonCallback(handle, mouse_button_callback);
@@ -135,9 +144,9 @@ namespace plum::detail {
     void GLFWWindow::minimize() const { if (handle) glfwIconifyWindow(handle); }
     void GLFWWindow::restore() const { if (handle) glfwRestoreWindow(handle); }
 
-    void GLFWWindow::set_visible(bool visible) const { if (handle) glfwSetWindowAttrib(handle, GLFW_VISIBLE, visible); }
-    void GLFWWindow::set_resizable(bool resizable) const { if (handle) glfwSetWindowAttrib(handle, GLFW_RESIZABLE, resizable); }
-    void GLFWWindow::set_decorated(bool decorated) const { if (handle) glfwSetWindowAttrib(handle, GLFW_DECORATED, decorated); }
+    void GLFWWindow::set_visible(const bool visible) const { if (handle) glfwSetWindowAttrib(handle, GLFW_VISIBLE, visible); }
+    void GLFWWindow::set_resizable(const bool resizable) const { if (handle) glfwSetWindowAttrib(handle, GLFW_RESIZABLE, resizable); }
+    void GLFWWindow::set_decorated(const bool decorated) const { if (handle) glfwSetWindowAttrib(handle, GLFW_DECORATED, decorated); }
     void GLFWWindow::set_cursor_visible(const bool visible) { m_cursorVisible = visible; update_cursor_mode(); }
     void GLFWWindow::set_cursor_locked(const bool locked) { m_cursorLocked = locked; update_cursor_mode(); }
 

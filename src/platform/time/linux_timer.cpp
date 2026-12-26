@@ -11,6 +11,7 @@ namespace plum::detail {
 
     Timer::~Timer() = default;
 
+    // linux better fr
     void Timer::sleep_until(const std::chrono::steady_clock::time_point deadline) {
         const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(deadline.time_since_epoch());
         const auto seconds = std::chrono::duration_cast<std::chrono::seconds>(ns);
@@ -37,7 +38,7 @@ namespace plum::detail {
 
         timespec ts{};
         while (true) {
-            _mm_pause();
+            _mm_pause(); // so cpu doesnt go brrrrrrr
             clock_gettime(CLOCK_MONOTONIC, &ts);
 
             const auto now_ns = ts.tv_sec * 1'000'000'000LL + ts.tv_nsec;
