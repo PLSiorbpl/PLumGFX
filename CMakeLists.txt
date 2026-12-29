@@ -6,6 +6,7 @@ set(PLUM_PLATFORM "DESKTOP" CACHE STRING "PLumGFX platform")
 set_property(CACHE PLUM_PLATFORM PROPERTY STRINGS DESKTOP PLUM_OS)
 
 add_library(PLumGFX STATIC
+        src/core/application.cpp
         src/core/window.cpp
         src/core/time.cpp
         src/platform/window_factory.cpp

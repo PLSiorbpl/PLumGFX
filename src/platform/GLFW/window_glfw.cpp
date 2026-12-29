@@ -64,22 +64,8 @@ namespace plum::detail {
         }
     }
 
-    void GLFWWindow::push_event(Event event) {
-        events.push(std::move(event));
-    }
-
-    void GLFWWindow::poll_events() {
+    void GLFWWindow::poll_native_events() {
         glfwPollEvents();
-    }
-
-    bool GLFWWindow::poll_event(Event& event) {
-        if (!handle || events.empty())
-            return false;
-
-        event = std::move(events.front());
-        events.pop();
-
-        return true;
     }
 
     bool GLFWWindow::is_open() const { return handle && !glfwWindowShouldClose(handle); }

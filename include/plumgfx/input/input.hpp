@@ -8,6 +8,9 @@
 namespace plum {
     class Input {
     public:
+        // TODO -----------------
+        // Add is_key_just_pressed or smt like this
+        // Add is_key_just_released
         [[nodiscard]] bool is_key_pressed(Key key) const;
         [[nodiscard]] bool is_mouse_button_pressed(MouseButton button) const;
         [[nodiscard]] glm::vec2 mouse_position() const;

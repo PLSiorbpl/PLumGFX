@@ -2,7 +2,9 @@
 #include <iostream>
 
 int main() {
-    plum::Window window({.title = "Hello Window", .width = 1280, .height = 720});
+    const plum::Application app({.title = "Hello Window", .width = 1280, .height = 720});
+    auto &window = app.window();
+    const auto &input = window.input();
 
     plum::Event event;
 
@@ -21,12 +23,12 @@ int main() {
             }
         }
 
-        if (window.input().is_key_pressed(plum::Key::M))
+        if (input.is_key_pressed(plum::Key::M))
             window.minimize();
-        if (window.input().is_key_pressed(plum::Key::Escape))
-            window.close();
-        if (window.input().mouse_scroll().y != 0 || window.input().mouse_scroll().x != 0)
-            std::cout << "Scroll: x:" << window.input().mouse_scroll().x << " y:" << window.input().mouse_scroll().y << "\n";
+        if (input.is_key_pressed(plum::Key::Escape))
+            app.close();
+        if (input.mouse_scroll().y != 0 || input.mouse_scroll().x != 0)
+            std::cout << "Scroll: x:" << input.mouse_scroll().x << " y:" << input.mouse_scroll().y << "\n";
         std::cout << "FPS: " << time.fps() << " avg: " << time.average_fps() << "\n";
 
         time.limit_fps();
@@ -34,5 +36,6 @@ int main() {
 
     std::cout << window.width() << "x" << window.height() << '\n';
 
+    app.close();
     return 0;
 }

@@ -1,11 +1,9 @@
 #pragma once
-#include <cstdint>
-#include <queue>
+#include "plumgfx/core/application.hpp"
 
-#include "plumgfx/core/window.hpp"
 #include <GLFW/glfw3.h>
+#include "plumgfx/core/window.hpp"
 #include "plumgfx/core/event.hpp"
-#include "plumgfx/platform/window_impl.hpp"
 
 namespace plum::detail {
     extern uint32_t glfw_users;
@@ -14,7 +12,7 @@ namespace plum::detail {
 
     void release_glfw();
 
-    class GLFWWindow : public WindowImpl {
+    class GLFWWindow : public Window {
     private:
         GLFWwindow* handle = nullptr;
 
@@ -31,18 +29,18 @@ namespace plum::detail {
         static void mouse_button_callback(GLFWwindow* window, int button, int action, int mods);
         static void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
 
-        void push_event(Event event);
         static Key convert_key(int glfw_key);
         static MouseButton convert_button(int glfw_button);
         static ModifierKey convert_modifier_key(int mods);
         void update_cursor_mode() const;
 
+    protected:
+        void poll_native_events() override;
+
     public:
         explicit GLFWWindow (const WindowDesc& desc);
         ~GLFWWindow() override;
 
-        void poll_events() override;
-        bool poll_event(Event& event) override;
         void close() override;
 
         [[nodiscard]] bool is_open() const override;

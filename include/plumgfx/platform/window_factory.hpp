@@ -3,10 +3,9 @@
 
 namespace plum {
     struct WindowDesc;
+    class Window;
 }
 
 namespace plum::detail {
-    class WindowImpl;
-
-    std::unique_ptr<WindowImpl> create_window_impl(const WindowDesc& desc);
+    std::unique_ptr<Window> create_window_impl(const WindowDesc& desc);
 }
